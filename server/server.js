@@ -3,6 +3,7 @@ const dotenv = require("dotenv");
 const cors = require("cors");
 const connectDB = require("./config/db");
 const postRoutes = require("./routes/postRoutes");
+const blogRoutes = require("./routes/blogRoutes");
 
 dotenv.config();
 
@@ -15,6 +16,10 @@ app.use(express.json());
 
 // API Routes
 app.use("/api/table", postRoutes);
+
+
+// API Routes
+app.use("/api/blogs", blogRoutes);
 
 // Welcome Route
 app.get("/", (req, res) => {
